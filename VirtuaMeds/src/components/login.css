@@ -1,0 +1,6 @@
+/* Login.css */
+.login-page {
+  background-image: url('/public/background-medical.jpg');
+  background-size: cover;
+  background-position: center;
+}

@@ -1,0 +1,35 @@
+/* src/index.css */
+/* se estiver usando tailwind, importe as diretivas do Tailwind no topo */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /*
+   * Define estilos base para a aplicação.
+   * Usar @layer base garante que esses estilos tenham a precedência correta
+   * e possam ser sobrescritos por utilitários do Tailwind se necessário.
+   */
+  html, body, #root {
+    @apply h-full bg-background text-text-primary;
+  }
+
+  /* Adiciona uma transição suave para todas as propriedades */
+  * {
+    @apply transition-all duration-300 ease-in-out;
+  }
+}
+
+/*
+ * NOTA SOBRE SOBRESCRITAS (OVERRIDES):
+ * As regras com `!important` foram removidas. É uma prática melhor controlar
+ * o layout e a visibilidade diretamente nos seus componentes.
+ *
+ * Para o elemento <main>: Em vez de `main { margin-left: 0 !important; }`,
+ * aplique a classe `ml-0` diretamente no seu elemento <main> no HTML/JSX.
+ * Ex: <main className="ml-0">...</main>
+ *
+ * Para `.global-overlay`: Em vez de `.global-overlay { display: none !important; }`,
+ * controle a visibilidade com classes condicionais como `hidden` do Tailwind.
+ * Ex: <div className={isOverlayVisible ? 'global-overlay' : 'hidden'}>...</div>
+ */

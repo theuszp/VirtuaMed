@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatBot VirtuaMed</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-image: url('Gemini_Generated_Image_1mfady1mfady1mfa.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      color: #fff;
+    }
+
+    /* Caixa do chat */
+    .chat-container {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      width: 90%;
+      max-width: 470px;
+      height: 620px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 0 25px rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.2);
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .chat-header {
+      background: rgba(37, 99, 235, 0.9);
+      color: white;
+      padding: 16px;
+      font-weight: bold;
+      text-align: center;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      background: rgba(255,255,255,0.2);
+    }
+
+    .message {
+      margin-bottom: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      max-width: 75%;
+      line-height: 1.4;
+      word-wrap: break-word;
+      animation: messageIn 0.3s ease-in-out;
+      backdrop-filter: blur(4px);
+    }
+
+    @keyframes messageIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .user {
+      background: rgba(37,99,235,0.9);
+      color: white;
+      margin-left: auto;
+      border-bottom-right-radius: 4px;
+    }
+
+    .bot {
+      background: rgba(255,255,255,0.8);
+      color: #111;
+      margin-right: auto;
+      border-bottom-left-radius: 4px;
+    }
+
+    .typing {
+      font-style: italic;
+      color: #333;
+      background: rgba(255,255,255,0.5);
+      padding: 8px 12px;
+      border-radius: 12px;
+      width: fit-content;
+      margin-right: auto;
+      margin-bottom: 8px;
+      animation: blink 1.5s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    .chat-input {
+      display: flex;
+      border-top: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+    }
+
+    input {
+      flex: 1;
+      padding: 14px;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      background: transparent;
+      color: #fff;
+    }
+
+    input::placeholder {
+      color: rgba(255,255,255,0.7);
+    }
+
+    button {
+      background: rgba(37,99,235,0.9);
+      color: white;
+      border: none;
+      padding: 14px 22px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: rgba(30,64,175,0.95);
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-header">ChatBot VirtuaMed 💬</div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="message bot">Olá! 👋 Sou o assistente virtual da VirtuaMed.<br>Como posso te ajudar hoje?</div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="userInput" placeholder="Digite sua mensagem..." />
+      <button id="sendBtn">Enviar</button>
+    </div>
+  </div>
+
+  <script>
+    const input = document.getElementById('userInput');
+    const btn = document.getElementById('sendBtn');
+    const chat = document.getElementById('chatMessages');
+
+    btn.addEventListener('click', sendMessage);
+    input.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') sendMessage();
+    });
+
+    function sendMessage() {
+      const text = input.value.trim();
+      if (!text) return;
+
+      addMessage('user', text);
+      input.value = '';
+
+      showTyping();
+
+      setTimeout(() => {
+        const reply = getBotResponse(text);
+        removeTyping();
+        addMessage('bot', reply);
+      }, 1300);
+    }
+
+    function addMessage(sender, text) {
+      const msg = document.createElement('div');
+      msg.classList.add('message', sender);
+      msg.textContent = text;
+      chat.appendChild(msg);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function showTyping() {
+      const typing = document.createElement('div');
+      typing.classList.add('typing');
+      typing.id = 'typingIndicator';
+      typing.textContent = 'VirtuaMed está digitando...';
+      chat.appendChild(typing);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function removeTyping() {
+      const typing = document.getElementById('typingIndicator');
+      if (typing) typing.remove();
+    }
+
+    function getBotResponse(input) {
+      input = input.toLowerCase();
+      const respostas = {
+        "consulta": "Você pode agendar consultas na aba 'Consultas' 🩺.",
+        "médico": "Temos especialistas em diversas áreas! Qual deseja encontrar?",
+        "oi": "Olá! 😄 Seja bem-vindo(a) à VirtuaMed.",
+        "ajuda": "Posso te orientar sobre consultas e médicos disponíveis 💙",
+        "atendimento": "Nosso atendimento é 24h online! 🌙"
+      };
+      for (const chave in respostas) {
+        if (input.includes(chave)) return respostas[chave];
+      }
+      const extras = [
+        "Poderia me contar um pouco mais para ajudar melhor?",
+        "Entendi 😄 — quer que eu te leve à página de consultas?",
+        "Posso te mostrar os médicos disponíveis se quiser 👨‍⚕️",
+      ];
+      return extras[Math.floor(Math.random() * extras.length)];
+    }
+  </script>
+</body>
+</html>
